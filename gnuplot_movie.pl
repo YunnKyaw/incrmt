@@ -80,6 +80,7 @@ if($ridx) {
 $sim_type="piston" if $sim_type=~/^piston_G/;
 $sim_type="flag" if $sim_type=~/^f._/;
 $sim_type="sediment" if $sim_type=~/^sed.*_/;
+$sim_type="bdry" if $sim_type=~/^bd_ex/;
 open A,"gp_headers/$sim_type.gnuplot" or open A,"gp_headers/default.gnuplot" or die "Can't find gnuplot header";
 
 # Check for case of no phi field

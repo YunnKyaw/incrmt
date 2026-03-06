@@ -7,7 +7,7 @@ lflags=-Llevelset -L../utils-gp -L.
 objs=common.o fluid_2d.o fluid_2d_io.o mgs_common.o mgs_mac.o mgs_fem.o \
 	 sim_type.o object.o obj_field.o bi_interp.o
 src=$(patsubst %.o,%.cc,$(objs))
-execs=mg_test ftest extrema tr_unpack tr_analyze conv_test sediment
+execs=mg_test ftest extrema tr_unpack tr_analyze conv_test sediment bdry_example
 
 all:
 	$(MAKE) -C ../utils-gp
@@ -36,6 +36,9 @@ sediment: sediment.cc libf2d.a
 	$(cxx) $(cflags) $(iflags) -o $@ $< $(lflags) -lf2d -llevel++
 
 conv_test: conv_test.cc libf2d.a
+	$(cxx) $(cflags) $(iflags) -o $@ $< $(lflags) -lf2d -llevel++
+
+bdry_example: bdry_example.cc libf2d.a
 	$(cxx) $(cflags) $(iflags) -o $@ $< $(lflags) -lf2d -llevel++
 
 extrema: extrema.cc
